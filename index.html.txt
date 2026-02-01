@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Baby 💕</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: 'Comic Sans MS', 'Trebuchet MS', cursive;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffe9f3);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      color: #ff4d88;
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #444;
+      margin-bottom: 25px;
+    }
+
+    button {
+      font-size: 1.4rem;
+      padding: 14px 30px;
+      margin: 15px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+      box-shadow: 0 6px 15px rgba(255,77,136,0.4);
+    }
+
+    #no {
+      background: #999;
+      color: white;
+      position: absolute;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* Second page */
+    .spicy {
+      background: linear-gradient(135deg, #2b1055, #7597de);
+      color: #fff;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .spicy h2 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .spicy p {
+      font-size: 1.5rem;
+      max-width: 520px;
+      line-height: 1.4;
+    }
+
+    .emoji {
+      font-size: 4rem;
+      margin-top: 25px;
+      animation: wiggle 1s infinite;
+    }
+
+    @keyframes wiggle {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(2deg); }
+      50% { transform: rotate(-2deg); }
+      75% { transform: rotate(2deg); }
+      100% { transform: rotate(0deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1 -->
+  <div class="container" id="page1">
+    <h1>Baby… 💕</h1>
+    <p>
+      I have a very serious question for you 🥺  
+      (please don’t be a <strong>mean little girl</strong> about it)
+    </p>
+    <button id="yes">YES 😘</button>
+    <button id="no">NO 😒</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="spicy hidden" id="page2">
+    <h2>Good girl 😌</h2>
+    <p>
+      Knew it.  
+      You act tough but you’re soft for me 💕  
+      <br><br>
+      Valentine privileges unlocked:  
+      cuddles, forehead kisses,  
+      me not leaving you alone… at all 😈
+    </p>
+    <div class="emoji">💋🔥😈</div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const page1 = document.getElementById("page1");
+    const page2 = document.getElementById("page2");
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    yesBtn.addEventListener("click", () => {
+      page1.classList.add("hidden");
+      page2.classList.remove("hidden");
+    });
+  </script>
+
+</body>
+</html>
